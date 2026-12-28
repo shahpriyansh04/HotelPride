@@ -1,40 +1,64 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Hotel Pride
 
-## Getting Started
+The website of Hotel Pride in Bhandup West, Mumbai.
 
-First, run the development server:
+**[Demo](https://hotel-pride-2g5m.vercel.app)**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![Home page](docs/screenshots/home.webp)
+
+## The goal
+
+Someone choosing a hotel wants to see the rooms, know where it is, and ask a question. The site does those three things and leaves out the rest.
+
+## What was built
+
+![Rooms page](docs/screenshots/rooms.webp)
+
+- **Rooms.** Separate pages for non-AC, deluxe and executive rooms, with photos and amenities.
+- **Gallery.** Photos of the hotel, with carousels that work by touch.
+- **Location.** Where the hotel is.
+- **Contact.** A form that sends the enquiry to the hotel by email, and confirms on screen that it was sent.
+
+```mermaid
+flowchart LR
+  V[Visitor] --> F[Contact form] --> A[Next.js API route] --> G[Gmail] --> H[Hotel inbox]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech stack and why
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+| Technology | What it does here | Why it fits |
+|---|---|---|
+| **Next.js** | Pages and the email route | Pages arrive as finished HTML, which helps search engines and slow phones. The form needs one small piece of server code, and it lives in the same project |
+| **Tailwind CSS** | Layout and styling | Screen sizes are handled next to the markup, and most of the work here is layout |
+| **Radix UI, shadcn/ui** | Menus, cards, form fields | Keyboard and screen-reader support is built in |
+| **Swiper, React Responsive Carousel** | Photo carousels | Swiping on phones is hard to get right by hand |
+| **Nodemailer** | Sends enquiries | Uses an ordinary Gmail account, so there is no email service to pay for |
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## Decisions worth explaining
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+- **No database.** Rooms rarely change, so their details are in the code. Nothing needs backing up or updating.
+- **Email instead of a booking system.** Enquiries arrive in an inbox. Live booking would need availability, payments and someone to keep them right.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Limits
 
-## Learn More
+- Changing a room or photo needs a code change.
+- The contact form has no spam protection.
+- There is no online booking or availability.
 
-To learn more about Next.js, take a look at the following resources:
+## Run it locally
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The contact form sends through Gmail. To use it, create `.env.local` with a Gmail address and an [app password](https://support.google.com/accounts/answer/185833):
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+```sh
+GMAIL_USER=
+GMAIL_PASS=
+```
 
-## Deploy on Vercel
+The recipient is set in [`src/lib/mail.js`](src/lib/mail.js).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```sh
+npm install
+npm run dev
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Open http://localhost:3000.
